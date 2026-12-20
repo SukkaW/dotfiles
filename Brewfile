@@ -1,4 +1,3 @@
-tap "badabing2005/pixelflasher"
 tap "cloudflare/cloudflare", trusted: { formulae: ["curl"] }
 tap "dr-emann/tap", "https://github.com/Dr-Emann/homebrew-tap"
 tap "jesseduffield/lazydocker"
@@ -6,6 +5,7 @@ tap "jesseduffield/lazygit", trusted: { formulae: ["lazygit"] }
 tap "lucasgelfond/zerobrew"
 tap "owo-network/brew"
 tap "pouriyajamshidi/tap"
+tap "sukkaw/tap"
 tap "teamookla/speedtest"
 # Search tool like grep, but optimized for programmers
 brew "ack"
@@ -37,6 +37,8 @@ brew "harfbuzz"
 brew "bfg"
 # Implementation of the DNS protocols
 brew "bind"
+# Searches a binary image for embedded files and executable code
+brew "binwalk"
 # Cross-platform HTTP benchmarking tool
 brew "bombardier"
 # Collection of portable C++ source libraries
@@ -107,6 +109,8 @@ brew "iperf3"
 brew "jasper"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
+# Handy way to save and run project-specific commands
+brew "just"
 # Simple terminal UI for git commands
 brew "lazygit"
 # Conversion library
@@ -143,8 +147,6 @@ brew "ninja"
 brew "nmap"
 # Painless compression and decompression for your terminal
 brew "ouch"
-# 7-Zip (high compression file archiver) implementation
-brew "p7zip"
 # Android OTA payload dumper written in Go
 brew "payload-dumper-go"
 # Parallel gzip
@@ -161,8 +163,6 @@ brew "qrcp"
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
 brew "rtk"
-# Safe, concurrent, practical language
-brew "rust"
 # Display and control your Android device
 brew "scrcpy"
 # SMART hard drive monitoring
@@ -197,16 +197,18 @@ brew "dr-emann/tap/applesauce", trusted: true
 brew "jesseduffield/lazydocker/lazydocker", trusted: true
 # Fast package manager alternative to Homebrew, written in Rust
 brew "lucasgelfond/zerobrew/zerobrew", trusted: true
-# Track and compete on AI coding-assistant token usage
-brew "owo-network/brew/tokens", trusted: true
 # Ping TCP ports. Inspired by Linux's ping utility. Written in Go
 brew "pouriyajamshidi/tap/tcping", trusted: true
+# High-performance multiplexing proxy, fast and reliable even on in-flight Wi-Fi
+brew "sukkaw/tap/hikyaku", trusted: true
 # Ookla Speedtest
 brew "teamookla/speedtest/speedtest", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
+# iOS App Store alternative
+cask "altserver"
 # Android SDK component
 cask "android-platform-tools"
 # Inspect application bundles
@@ -215,8 +217,6 @@ cask "apparency"
 cask "appcleaner"
 # Browse/extract images from .car files
 cask "asset-catalog-tinkerer"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # Web browser focusing on privacy
 cask "brave-browser@nightly"
 # OpenAI's official ChatGPT desktop app
@@ -224,7 +224,7 @@ cask "chatgpt"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
-cask "claude-code@latest"
+cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Manage SDKs and download device definitions for Garmin Connect IQ development
@@ -239,12 +239,17 @@ cask "deskpad"
 cask "discord"
 # Client for emby media server
 cask "emby"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # Network drive and browser for cloud storage
 cask "expandrive"
 # Web browser
 cask "firefox"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Sans serif typeface for Chinese, Japanese and Korean
 cask "font-noto-sans-cjk"
 # Update maps and software, sync with Garmin Connect and register your device
 cask "garmin-express"
@@ -254,6 +259,8 @@ cask "git-credential-manager"
 cask "google-chrome"
 # Graphically shows disk usage within a file system
 cask "grandperspective"
+# Chromium-based web browser
+cask "helium-browser"
 # Hex editor focussing on speed
 cask "hex-fiend"
 # Free and open-source media player
@@ -276,6 +283,8 @@ cask "latest"
 cask "localsend"
 # AI agent for automating local computer workflows
 cask "manus"
+# Personal AI agents with their own identities
+cask "manus-cue"
 # GameStream client
 cask "moonlight"
 # Cloud storage service platform
@@ -292,8 +301,6 @@ cask "openmtp"
 cask "orion"
 # Desktop virtualization software
 cask "parallels"
-# Pixel phone flashing GUI utility with features
-cask "badabing2005/pixelflasher/pixelflasher", trusted: true
 # Minecraft launcher
 cask "prismlauncher"
 # Thumbnails, static previews, cover art and metadata for video files
@@ -314,6 +321,8 @@ cask "scroll-reverser"
 cask "setapp"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
+# Finder sidebar icon customiser
+cask "sidebarfavorites-manager"
 # Snip or pin screenshots
 cask "snipaste"
 # Rime input method engine
@@ -338,8 +347,6 @@ cask "thetimemachinemechanic"
 cask "uninstallpkg"
 # NetEase UU remote desktop access and control tool
 cask "uuremote"
-# Dynamic island AI agent utility
-cask "vibe-island"
 # Open-source code editor
 cask "visual-studio-code"
 # Network monitoring and troubleshooting tool
@@ -361,8 +368,8 @@ mas "BeagleIM", id: 1445349494
 mas "Discovery", id: 1381004916
 mas "Keynote", id: 409183694
 mas "Microsoft Outlook", id: 985367838
-mas "Numbers", id: 409203825
 mas "Numbers", id: 361304891
+mas "Numbers", id: 409203825
 mas "OpenSpeedTest-Server", id: 1579499874
 mas "Pages", id: 409201541
 mas "Shareful", id: 1522267256
@@ -464,12 +471,19 @@ vscode "yoavbls.pretty-ts-errors"
 vscode "yzhang.markdown-all-in-one"
 vscode "zjcompt.es6-string-javascript"
 go "github.com/mandiant/GoReSym"
+go "github.com/beardnick/go-test-coverage/cmd/beautiful-coverage"
 go "github.com/go-delve/delve/cmd/dlv"
+go "github.com/smartystreets/goconvey"
+go "github.com/axw/gocov/gocov"
+go "github.com/matm/gocov-html/cmd/gocov-html"
+go "github.com/golangci/golangci-lint/v2/cmd/golangci-lint"
 go "golang.org/x/tools/gopls"
+go "gotest.tools/gotestsum"
 go "github.com/goretk/redress"
 go "honnef.co/go/tools/cmd/staticcheck"
 cargo "cargo-make"
 cargo "cargo-watch"
 cargo "cf-warp-wireguard-gen"
+cargo "git-cow"
 cargo "systemfd"
 npm "corepack"
