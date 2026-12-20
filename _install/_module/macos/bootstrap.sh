@@ -392,7 +392,6 @@ sudo tmutil addexclusion -p "${HOME}/Library/Application Support/Garmin/ConnectI
 
 sudo tmutil addexclusion -p "${HOME}/Library/Preferences/Maxon/"
 
-
 # Define browser base paths
 CHROMIUM_BROWSERS=(
   "Google/Chrome"
@@ -554,6 +553,8 @@ sudo tmutil addexclusion -p "${HOME}/Library/Caches"
 sudo tmutil addexclusion -p "${HOME}/Library/CloudStorage/"
 sudo tmutil addexclusion -p "${HOME}/Library/pnpm"
 sudo tmutil addexclusion -p "${HOME}/Library/Logs"
+
+sudo tmutil addexclusion -p "${HOME}/Library/Sharing/AutoUnlock/"
 
 sudo tmutil addexclusion -p "/.com.apple.templatemigration.boot-install/"
 
